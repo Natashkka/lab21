@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import QuestionList from './components/QuestionList';
 import LoginForm from './components/LoginForm';
 import TestForm from './components/TestForm';
 import TestList from './components/TestList';
@@ -33,7 +34,7 @@ export default function App() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [difficultyFilter, setDifficultyFilter] = useState('all');
   const [sort, setSort] = useState('date-desc');
-
+const [activeTest, setActiveTest] = useState(null);
  
   const loadTests = useCallback(async () => {
     setLoading(true);
@@ -261,12 +262,20 @@ if (!token) {
           sort={sort}
           onSortChange={setSort}
         />
-        <TestList
-          tests={visibleTests}
-          onDelete={deleteTest}
-          onEdit={editTest}
-          onStatusChange={() => {}}
-        />
+        {activeTest ? (
+  <QuestionList 
+    questions={activeTest.questions} 
+    onClose={() => setActiveTest(null)} 
+  />
+) : (
+  <TestList
+    tests={visibleTests}
+    onDelete={deleteTest}
+    onEdit={editTest}
+    onStatusChange={() => {}}
+    onStart={(test) => setActiveTest(test)} 
+  />
+)}
         <div>
           <Chat />
         </div>

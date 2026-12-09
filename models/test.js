@@ -1,26 +1,36 @@
+
 'use strict';
-const {
-  Model
-} = require('sequelize');
+
+const { Model } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Test extends Model {
     static associate(models) {
-      // define association here
+      Test.hasMany(models.Question, {
+        foreignKey: 'testId',
+        as: 'questions',
+        onDelete: 'CASCADE'
+      });
     }
   }
+
   Test.init({
     title: DataTypes.STRING,
     topic: DataTypes.STRING,
-    questions: DataTypes.JSONB,
+    legacyQuestions: {
+      type: DataTypes.JSONB,
+      field: 'questions'
+    },
     generatedByAI: DataTypes.BOOLEAN,
     difficulty: DataTypes.STRING,
     status: {
       type: DataTypes.STRING,
-      defaultValue: 'ready' // По умолчанию тест создается как "Готов"
+      defaultValue: 'ready'
     }
   }, {
     sequelize,
     modelName: 'Test',
   });
+
   return Test;
 };

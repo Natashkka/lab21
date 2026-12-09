@@ -11,7 +11,7 @@ const STATUS_LABELS = {
   archived: 'В архиве',
 };
 
-export default function TestList({ tests, onDelete, onEdit }) {
+export default function TestList({ tests, onDelete, onEdit, onStart }) {
   const [editingId, setEditingId] = useState(null);
   const [draftTitle, setDraftTitle] = useState('');
   const [draftStatus, setDraftStatus] = useState('ready'); 
@@ -82,9 +82,12 @@ export default function TestList({ tests, onDelete, onEdit }) {
               </div>
 
               <div className="test-actions">
-                <button className="btn-edit" onClick={() => startEdit(test)}>Изменить</button>
-                <button className="btn-delete" onClick={() => onDelete(test.id)}>Удалить</button>
-              </div>
+  {test.questions?.length > 0 && (
+    <button className="btn-start" onClick={() => onStart(test)}>Пройти</button>
+  )}
+  <button className="btn-edit" onClick={() => startEdit(test)}>Изменить</button>
+  <button className="btn-delete" onClick={() => onDelete(test.id)}>Удалить</button>
+</div>
             </>
           )}
         </li>

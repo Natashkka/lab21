@@ -959,3 +959,133 @@ h2 {
   font-style: italic;
   margin-top: 5px;
 }
+
+/* Стили для компонента QuestionList */
+.question-list-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 800px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.question-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.question-list-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.question-item {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.question-item.correct {
+  border-color: #4caf50;
+  background-color: #f1f8e9;
+}
+
+.question-item.wrong {
+  border-color: #f44336;
+  background-color: #ffebee;
+}
+
+.question-text {
+  font-size: 16px;
+  margin-bottom: 12px;
+  margin-top: 0;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.option:hover {
+  background: #f5f5f5;
+}
+
+.option.selected {
+  background: #e3f2fd;
+}
+
+.option.correct-answer {
+  background: #c8e6c9;
+  font-weight: bold;
+}
+
+.option.wrong-answer {
+  background: #ffcdd2;
+  text-decoration: line-through;
+}
+
+.explanation {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.question-actions {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.btn-submit, .btn-reset, .btn-close {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-submit {
+  background: #2196f3;
+  color: white;
+}
+
+.btn-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-close {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.results h3 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.questions {
+  list-style-type: none; 
+  padding-left: 0;      
+}
+
+.question-item {
+  list-style: none;     
+}

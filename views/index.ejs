@@ -1,0 +1,49 @@
+<h1>Мои сгенерированные тесты</h1>
+
+<!-- Форма создания теста (как в React) -->
+<form action="/add" method="POST" class="test-form">
+    <input 
+        type="text" 
+        name="title" 
+        placeholder="Тема теста (например, React Hooks)" 
+        required
+    >
+    
+    <select name="difficulty">
+        <option value="easy">Лёгкий</option>
+        <option value="medium">Средний</option>
+        <option value="hard">Сложный</option>
+    </select>
+
+    <input 
+        type="number" 
+        name="questionsCount" 
+        min="1" 
+        max="30" 
+        value="5" 
+        required
+    >
+
+    <button type="submit">Сгенерировать тест</button>
+</form>
+
+<!-- Список тестов -->
+<% if (items && items.length > 0) { %>
+    <ul class="test-list">
+        <% items.forEach(function(item) { %>
+            <li class="test-item status-<%= item.status || 'ready' %>">
+                <div class="test-info">
+                    <b><a href="/item/<%= item.id %>" style="text-decoration:none; color:inherit;"><%= item.title %></a></b>
+                    <span class="meta">
+                        Тема: <%= item.topic || 'Без темы' %> • 
+                        Сложность: <%= item.difficulty || 'Не указана' %> • 
+                        Вопросов: <%= Array.isArray(item.questions) ? item.questions.length : 0 %> • 
+                        Дата: <%= item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'Неизвестно' %>
+                    </span>
+                </div>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p class="empty">Тестов пока нет. Создайте первый с помощью ИИ.</p>
+<% } %>

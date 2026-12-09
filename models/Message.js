@@ -1,10 +1,30 @@
-const mongoose = require('mongoose');
+'use strict';
 
-const messageSchema = new mongoose.Schema({
-  room: { type: String, required: true },
-  author: { type: String, required: true },
-  text: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now }
-});
+const { Model } = require('sequelize');
 
-module.exports = mongoose.model('Message', messageSchema);
+module.exports = (sequelize, DataTypes) => {
+  class Message extends Model {}
+
+  Message.init(
+    {
+      room: {
+        type: DataTypes.STRING,
+        allowNull: false
+      },
+      author: {
+        type: DataTypes.STRING,
+        allowNull: false
+      },
+      text: {
+        type: DataTypes.TEXT,
+        allowNull: false
+      }
+    },
+    {
+      sequelize,
+      modelName: 'Message'
+    }
+  );
+
+  return Message;
+};

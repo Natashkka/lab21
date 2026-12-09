@@ -1,7 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
 
 const http = require('http');
 const { Server } = require('socket.io');
@@ -17,8 +16,6 @@ app.set('views', './views');
 app.use(cors());
 app.use(express.json());
 
-const mongoTestRoutes = require('./routes/mongoTests.routes');
-app.use('/mongo-tests', mongoTestRoutes);
 
 const authMiddleware = require('./middleware/auth');
 
@@ -28,7 +25,7 @@ app.use('/tests', testsRoutes);
 const authRoutes = require('./routes/auth');
 app.use('/auth', authRoutes); 
 
-const Message = require('./models/Message');
+const { Message, sequelize } = require('./models');
 
 const testsController = require('./controllers/tests.controller');
 app.post('/generate', authMiddleware, testsController.generateTest);
@@ -55,19 +52,28 @@ io.on('connection', (socket) => {
   socket.currentRoom = 'general';
 
   socket.on('join room', async (room) => {
+    if (socket.currentRoom === room) {
+        return; 
+    }
+
     socket.leave(socket.currentRoom);
     socket.currentRoom = room;
     socket.join(room);
     
-    socket.to(room).emit('user connected', userEmail);
+   socket.to(room).emit('user connected', userEmail);
 
     try {
-      const history = await Message.find({ room }).sort({ createdAt: 1 }).limit(50);
-      socket.emit('chat history', history);
+      const history = await Message.findAll({
+  where: { room },
+  order: [['createdAt', 'ASC']],
+  limit: 50
+});
+
+socket.emit('chat history', history);
     } catch (err) {
       console.error('Ошибка загрузки истории:', err);
     }
-  });
+});
 
   socket.on('chat message', async (data) => {
     io.to(data.room).emit('chat message', data); 
@@ -97,31 +103,18 @@ io.on('connection', (socket) => {
   });
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
-    console.log('MongoDB connected successfully! 🎉');
-    
+    await sequelize.authenticate();
+    console.log('PostgreSQL connected successfully!');
+
     server.listen(PORT, () => {
-      console.log(`🚀 Сервер запущен на http://localhost:${PORT}`);
-      console.log(`📋 GET    /tests         - все тесты`);
-      console.log(` GET    /tests/:id     - тест по ID`);
-      console.log(` POST   /tests         - создать тест`);
-      console.log(` PUT    /tests/:id     - обновить тест`);
-      console.log(` DELETE /tests/:id     - удалить тест`);
-      console.log(` POST   /generate      - генерация ИИ`);
-      console.log(` POST   /auth/register     - регистрация`);
-      console.log(`📋 POST   /auth/login         - вход`);
-      console.log(`📋 GET    /auth/profile       - профиль (защищённый)`);
-      console.log(`-----------------------------------`);
-      console.log(`📋 MongoDB CRUD:`);
-      console.log(` GET    /mongo-tests   - все тесты (Mongo)`);
-      console.log(` POST   /mongo-tests   - создать тест (Mongo)`);
+      console.log(`Сервер запущен на http://localhost:${PORT}`);
     });
   } catch (err) {
-    console.error('MongoDB connection error:', err);
+    console.error('Ошибка подключения к PostgreSQL:', err);
   }
 };
 

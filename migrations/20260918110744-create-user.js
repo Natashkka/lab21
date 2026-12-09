@@ -25,7 +25,21 @@ module.exports = {
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE
-      }
+      }, 
+role: {
+  type: Sequelize.STRING,
+  defaultValue: 'user'
+},
+aiGenerationsToday: {
+  type: Sequelize.INTEGER,
+  defaultValue: 0
+},
+lastGenerationDate: {
+  type: Sequelize.DATEONLY,
+  allowNull: true
+},
+
+      
     });
   },
   async down(queryInterface, Sequelize) {
