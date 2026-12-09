@@ -110,6 +110,8 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log('PostgreSQL connected successfully!');
 
+    await sequelize.sync(); 
+    
     server.listen(PORT, () => {
       console.log(`Сервер запущен на http://localhost:${PORT}`);
     });
